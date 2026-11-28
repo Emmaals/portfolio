@@ -1,122 +1,100 @@
 /* =========================================================
    CONTENU DU PORTFOLIO — tout ce qui est à personnaliser est ici
-   (remplace les textes d'exemple par les tiens)
+   (les passages marqués « à compléter » sont des exemples à remplacer)
    ========================================================= */
 
 const PROFILE = {
-  first: "Prénom",
-  last: "Nom",
-  name: "Prénom Nom",
-  role: "Graphiste · Motion designer",
-  seeking: "Alternance / stage — design graphique & motion",
-  photo: "assets/avatar.svg",
-  caption: "Le suspect"
+  first: "Emma",
+  last: "Adelisse",
+  name: "Emma Adelisse",
+  role: "Étudiante en graphique & digitale design"
 };
 
-/* ---- Planche / fiche signalétique ---- */
+/* ---- Fiche signalétique (l'identité reste masquée : elle se révèle à la fin) ---- */
 const INFO = {
   formation: [
-    { date: "2024 – 2027", text: "Bachelor Design graphique — École / Université" },
-    { date: "2021 – 2024", text: "Baccalauréat / BTS — Établissement" }
+    { date: "En cours", text: "BUT MMI — Métiers du Multimédia et de l'Internet (3ᵉ année)" },
+    { date: "À compléter", text: "Diplôme précédent — Établissement" }
   ],
   parcours: [
-    { date: "2025", text: "Stage — Agence / Entreprise : missions principales" },
-    { date: "2024", text: "Projet freelance — Client : ce que tu as réalisé" }
+    { date: "À compléter", text: "Stage / projet / expérience : ce que tu y as fait" },
+    { date: "À compléter", text: "Autre expérience marquante" }
   ],
   recherche: {
-    short: "Cherche une alternance !",
-    text: "Je recherche une alternance en design graphique et motion design, à partir de septembre. Prêt·e à relever un nouveau défi dans une équipe créative."
+    short: "Stage dispo !",
+    text: "Je recherche un stage du 2 mars au 18 juin, en graphisme et en montage vidéo. Motivée, soucieuse du détail et passionnée par le numérique."
   }
 };
 
 /* ---- Post-its de qualités (3 à 5, un mot-clé chacun) ---- */
 const QUALITIES = [
-  { kw: "Créatif·ve",    text: "Je cherche toujours l'angle original, celui que personne n'a encore exploré." },
-  { kw: "Rigoureux·se",  text: "Alignements, détails, finitions : rien ne m'échappe avant la livraison." },
-  { kw: "Curieux·se",    text: "J'enquête, je teste de nouveaux outils et je creuse jusqu'à comprendre." },
-  { kw: "Persévérant·e", text: "Un problème tenace ne me fait pas peur : je ne lâche pas la piste." }
+  { kw: "Motivée",     text: "Toujours partante pour relever un nouveau défi créatif." },
+  { kw: "Minutieuse",  text: "Soucieuse du détail : alignements, typographie, finitions." },
+  { kw: "Passionnée",  text: "Le numérique et le graphisme, c'est ce qui me fait avancer." },
+  { kw: "Créative",    text: "Je lie connaissances techniques et sens aigu de l'esthétique." }
 ];
 
-/* ---- Projets : un dossier par affaire ----
+/* ---- Projets : un dossier par affaire (à compléter) ----
    weapons = arme du crime (logiciels) · scene = scène de crime (visuel du rendu)
    clue = indice retenu (compétence prouvée) */
 const PROJECTS = [
   {
-    n: "01", tab: "Affaire 01", name: "Projet 1", color: "#e0533d", stamp: "CLASSÉ",
+    n: "01", tab: "Affaire 01", name: "Projet 1", color: "#c0392b", stamp: "CLASSÉ",
     weapons: ["Photoshop", "Illustrator"],
     scene: "assets/project-web.svg", sceneCaption: "scène de création",
-    summary: "Décris ici le contexte, ta mission, les contraintes et le résultat final de ce projet.",
+    summary: "À compléter : le contexte, ta mission, les contraintes et le résultat final de ce projet.",
     clue: "Direction artistique & mise en page"
   },
   {
-    n: "02", tab: "Affaire 02", name: "Projet 2", color: "#2f7de1", stamp: "CLASSÉ",
+    n: "02", tab: "Affaire 02", name: "Projet 2", color: "#2f6fb5", stamp: "CLASSÉ",
     weapons: ["After Effects", "Premiere Pro"],
     scene: "assets/project-app.svg", sceneCaption: "scène de création",
-    summary: "Explique ce que tu as conçu, comment tu as procédé et ce que tu en as retiré.",
+    summary: "À compléter : ce que tu as conçu, comment tu as procédé et ce que tu en as retiré.",
     clue: "Animation & montage vidéo"
   },
   {
-    n: "03", tab: "Affaire 03", name: "Projet 3", color: "#d4a017", stamp: "CLASSÉ",
-    weapons: ["Illustrator", "Figma"],
+    n: "03", tab: "Affaire 03", name: "Projet 3", color: "#c99a1c", stamp: "CLASSÉ",
+    weapons: ["Illustrator", "Photoshop"],
     scene: "assets/project-identity.svg", sceneCaption: "scène de création",
-    summary: "Identité visuelle, logo, charte : présente ta démarche étape par étape.",
+    summary: "À compléter : identité visuelle, logo, charte… présente ta démarche étape par étape.",
     clue: "Création d'identité visuelle"
   },
   {
-    n: "04", tab: "Affaire bonus", name: "Affaire bonus", color: "#2e9e5b", stamp: "BONUS",
+    n: "04", tab: "Affaire bonus", name: "Affaire bonus", color: "#2e8b57", stamp: "BONUS",
     weapons: ["Au choix"],
     scene: "assets/deco-1.svg", sceneCaption: "projet perso",
-    summary: "Un petit clin d'œil pour le recruteur qui est allé jusqu'au bout de la pile : un projet perso.",
+    summary: "Un clin d'œil pour le recruteur qui est allé au bout de la pile : un projet personnel.",
     clue: "Curiosité & envie de créer"
   }
 ];
 
-/* ---- Timeline (viseur de caméra) ---- */
+/* ---- Timeline (viseur de caméra) — à compléter ---- */
 const TIMELINE = [
-  { date: "2021", title: "Début du parcours", text: "Entrée en formation, premières bases en design et en image." },
-  { date: "2022", title: "Premier projet", text: "Un premier projet concret qui confirme l'envie de faire de la création mon métier." },
-  { date: "2024", title: "Bachelor", text: "Intégration du cursus Design graphique : branding, motion, UX." },
-  { date: "2025", title: "Stage", text: "Mission en agence : production de visuels et d'animations pour des clients réels." },
-  { date: "2026", title: "Aujourd'hui", text: "À la recherche d'une alternance pour continuer à progresser sur le terrain." }
+  { date: "2023", title: "Début du BUT MMI", text: "Entrée en formation Métiers du Multimédia et de l'Internet." },
+  { date: "2024", title: "À compléter", text: "Un projet, un stage ou un moment clé de ta deuxième année." },
+  { date: "2025", title: "À compléter", text: "Une expérience ou un projet marquant de ta troisième année." },
+  { date: "2026", title: "Stage", text: "Disponible du 2 mars au 18 juin pour un stage en graphisme et montage vidéo." }
 ];
 
-/* ---- Rapport d'expertise : compétences techniques ---- */
+/* ---- Rapport d'expertise : compétences techniques (niveaux à ajuster) ---- */
 const SKILLS = [
-  { name: "Photoshop",     level: 90, note: "Retouche, photomontage, textures" },
-  { name: "Illustrator",   level: 85, note: "Vectoriel, logos, illustrations" },
-  { name: "After Effects", level: 75, note: "Motion design, animation" },
-  { name: "Premiere Pro",  level: 70, note: "Montage vidéo" },
-  { name: "Figma",         level: 70, note: "Maquettes & prototypes" },
-  { name: "HTML / CSS",    level: 60, note: "Intégration web" }
+  { name: "Graphisme",      level: 88, note: "Compétence clé" },
+  { name: "Montage vidéo",  level: 82, note: "Compétence clé" },
+  { name: "Adobe Photoshop",     level: 90, note: "Retouche, photomontage, textures" },
+  { name: "Adobe Illustrator",   level: 85, note: "Vectoriel, logos, illustrations" },
+  { name: "Adobe Premiere Pro",  level: 80, note: "Montage vidéo" },
+  { name: "Adobe After Effects", level: 72, note: "Motion design, animation" }
 ];
 
-/* ---- Contact (badge) ---- */
+/* ---- Contact (le badge est une image : on place des zones cliquables dessus) ---- */
 const CONTACT = {
-  email: "prenom.nom@email.com",
-  linkedin: "linkedin.com/in/prenom-nom",
-  linkedinUrl: "https://www.linkedin.com/in/prenom-nom",
-  phone: "+33 6 00 00 00 00"
-};
-
-/* ---- Écran final : qui suis-je ---- */
-const FINAL = {
-  headline: "AFFAIRE RÉSOLUE",
-  bio: [
-    "Voilà, tu as retrouvé la personne derrière le dossier. Je m'appelle Prénom, je suis passionné·e par le design et l'image en mouvement.",
-    "Remplace ce texte par une courte présentation : ton parcours, ce qui te motive et ce que tu veux apporter à une équipe."
-  ],
-  facts: [
-    ["Âge", "22 ans"],
-    ["Ville", "Ville, France"],
-    ["Recherche", "Alternance"],
-    ["Signe particulier", "Toujours un café à côté"]
-  ]
+  email: "emma.adelisse07@gmail.com",
+  phone: "06 43 79 30 19"
 };
 
 /* ---- Fils rouges : chaque paire relie deux cartes (ids des éléments) ---- */
 const LINKS = [
-  ["c-me", "c-info"], ["c-me", "c-q0"], ["c-me", "c-q2"], ["c-me", "c-proj"],
-  ["c-me", "c-time"], ["c-me", "c-skills"],
-  ["c-info", "c-q0"], ["c-q0", "c-q1"], ["c-q2", "c-q3"],
-  ["c-q3", "c-proj"], ["c-proj", "c-skills"], ["c-info", "c-time"]
+  ["c-info", "c-q0"], ["c-q0", "c-me"], ["c-me", "c-q1"], ["c-q1", "c-q3"],
+  ["c-q3", "c-proj"], ["c-proj", "c-skills"], ["c-skills", "c-time"],
+  ["c-time", "c-q2"], ["c-q2", "c-info"]
 ];

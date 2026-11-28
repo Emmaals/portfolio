@@ -7,12 +7,25 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@500;700&family=Special+Elite&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@500;700&family=Courier+Prime:wght@400;700&family=Special+Elite&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <!-- ============ PARTIE 1 : PAGE NOIRE ============ -->
+  <!-- Filtre « tampon encreur » (bords irréguliers + manques d'encre) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="grunge" x="-6%" y="-10%" width="112%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4" result="n"/>
+        <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -11 6.4" result="holes"/>
+        <feComposite in="SourceGraphic" in2="holes" operator="in" result="speck"/>
+        <feTurbulence type="turbulence" baseFrequency="0.035" numOctaves="2" seed="9" result="w"/>
+        <feDisplacementMap in="speck" in2="w" scale="3.2" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- ============ PAGE NOIRE ============ -->
   <div id="intro">
     <button id="start" type="button">Commencer l'enquête</button>
     <p class="intro-note">🔊 Son recommandé · pensé pour un écran large</p>
@@ -37,46 +50,60 @@
         <div id="board"></div>
         <svg id="strings" class="strings" width="1600" height="900" viewBox="0 0 1600 900" aria-hidden="true"></svg>
 
-        <!-- Élément central : le dossier verrouillé -->
-        <div class="card me" id="c-me" data-action="me" data-r="-2" style="left:665px;top:250px;--r:-2deg;--pin:#e8b923">
+        <!-- Dossier central (verrouillé jusqu'à 100 %) -->
+        <div class="card me" id="c-me" data-action="me" data-r="-1.5" style="left:650px;top:212px;--r:-1.5deg;--pin:#e8b923;--halo:#ffd166">
           <div class="pin"></div>
-          <div class="wanted-tag">AVIS DE RECHERCHE</div>
-          <div class="ph">
-            <img src="assets/avatar.svg" alt="Portrait">
-            <div class="lock"><span>🔒</span><small>DOSSIER<br>VERROUILLÉ</small></div>
+          <img class="sheet-img" src="assets/dossier.webp" alt="Dossier du sujet recherché" draggable="false">
+          <div class="lock">
+            <svg viewBox="0 0 64 80" width="58" height="72" aria-hidden="true">
+              <path d="M16 36 V24 a16 16 0 0 1 32 0 V36" fill="none" stroke="#e9e4d6" stroke-width="7" stroke-linecap="round"/>
+              <rect x="6" y="34" width="52" height="40" rx="6" fill="#e9e4d6"/>
+              <circle cx="32" cy="52" r="6" fill="#15110d"/><rect x="29.5" y="54" width="5" height="12" rx="2" fill="#15110d"/>
+            </svg>
+            <small>DOSSIER<br>VERROUILLÉ</small>
           </div>
-          <div class="cap" id="meCap">??? ???</div>
+          <div class="wanted-tag">AVIS DE RECHERCHE</div>
         </div>
 
-        <!-- Planche / fiche signalétique (pin rouge = infos) -->
-        <div class="card info hot" id="c-info" data-action="info" data-key="info" data-r="-3" style="left:90px;top:80px;--r:-3deg;--halo:#ff4d5a;--pin:#d62839">
+        <!-- Fiche signalétique (pin rouge = infos) -->
+        <div class="card info hot" id="c-info" data-action="info" data-key="info" data-r="-3" style="left:130px;top:98px;--r:-3deg;--halo:#ff5d5d;--pin:#c1272d">
           <div class="pin"></div>
-          <div class="tape ta"></div><div class="tape tb"></div>
-          <h3>Fiche signalétique</h3>
-          <div class="mini">
-            <div class="mini-ph"><img src="assets/avatar.svg" alt=""></div>
-            <ul class="lines"><li></li><li></li><li></li><li></li><li></li></ul>
+          <svg class="clip" viewBox="0 0 60 150" width="30" height="76" aria-hidden="true">
+            <path d="M18 128 V32 a16 16 0 0 1 32 0 V108 a10 10 0 0 1 -20 0 V44" fill="none" stroke="#a9aeb5" stroke-width="5" stroke-linecap="round"/>
+            <path d="M16.2 128 V32 a17.8 17.8 0 0 1 35.6 0 V108" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".75"/>
+          </svg>
+          <div class="in">
+            <div class="m-bar">FICHE SIGNALÉTIQUE</div>
+            <div class="m-body">
+              <div class="m-photo"><img src="assets/avatar.svg" alt=""><i class="tape t1"></i></div>
+              <div class="m-rows">
+                <p><b>NOM :</b> <i class="redact" style="width:56px"></i></p>
+                <p><b>FORMATION :</b> <i class="redact" style="width:34px"></i></p>
+                <p><b>PARCOURS :</b> <i class="redact" style="width:30px"></i></p>
+                <p><b>POSTE :</b> <i class="redact" style="width:44px"></i></p>
+              </div>
+            </div>
+            <p class="m-note">à consulter</p>
           </div>
-          <p class="scribble">formation · parcours · poste recherché</p>
         </div>
 
         <!-- Post-its de qualités (pin jaune) : générés par main.js -->
         <div id="postits"></div>
 
         <!-- Dossier projets (pin bleu) -->
-        <div class="card folder-card hot" id="c-proj" data-action="projects" data-r="3" style="left:1260px;top:330px;--r:3deg;--halo:#4aa3ff;--pin:#2f7de1">
+        <div class="card folder-card hot" id="c-proj" data-action="projects" data-r="3" style="left:1170px;top:332px;--r:3deg;--halo:#5aa9ff;--pin:#2f7de1">
           <div class="pin"></div>
           <div class="f-tab f1"></div><div class="f-tab f2"></div><div class="f-tab f3"></div>
           <div class="f-body">
             <h3>PROJETS</h3>
             <p>Les affaires classées</p>
             <span class="count" id="projCount">0/0</span>
-            <div class="f-stamp">CONFIDENTIEL</div>
+            <div class="stamp-red f-stamp">CONFIDENTIEL</div>
           </div>
         </div>
 
         <!-- Timeline façon viseur de caméra (pin violet) -->
-        <div class="card tl-card hot" id="c-time" data-action="time" data-key="time" data-r="-2" style="left:200px;top:560px;--r:-2deg;--halo:#b388ff;--pin:#8e5bd6">
+        <div class="card tl-card hot" id="c-time" data-action="time" data-key="time" data-r="-2" style="left:125px;top:688px;--r:-2deg;--halo:#b79bff;--pin:#8e5bd6">
           <div class="pin"></div>
           <div class="tl-head"><span class="rec">● REC</span><span>00:00:00:00</span></div>
           <div class="tl-ruler"></div>
@@ -84,21 +111,21 @@
         </div>
 
         <!-- Rapport d'expertise (pin vert) -->
-        <div class="card report hot" id="c-skills" data-action="skills" data-key="skills" data-r="3" style="left:985px;top:510px;--r:3deg;--halo:#43d17a;--pin:#2e9e5b">
+        <div class="card report hot" id="c-skills" data-action="skills" data-key="skills" data-r="3" style="left:985px;top:585px;--r:3deg;--halo:#4fe08a;--pin:#2e9e5b">
           <div class="pin"></div>
-          <h3>Rapport d'expertise</h3>
+          <div class="r-bar">RAPPORT D'EXPERTISE</div>
           <p class="ref">Réf. EXP-2026-014</p>
           <ul id="miniInd"></ul>
-          <div class="mag">🔍</div>
+          <div class="stamp-red r-stamp">ANALYSÉ</div>
         </div>
 
         <!-- Photos polaroïd décoratives -->
-        <div class="card polaroid deco" data-r="-4" style="left:95px;top:385px;--r:-4deg;--pin:#999">
+        <div class="card polaroid deco" style="left:150px;top:430px;--r:-4deg;--pin:#8d8d8d">
           <div class="pin"></div>
           <div class="ph"><img src="assets/deco-1.svg" alt=""></div>
           <div class="cap">la scène</div>
         </div>
-        <div class="card polaroid deco" data-r="5" style="left:1370px;top:50px;--r:5deg;--pin:#999">
+        <div class="card polaroid deco" style="left:1290px;top:575px;--r:5deg;--pin:#8d8d8d">
           <div class="pin"></div>
           <div class="ph"><img src="assets/deco-2.svg" alt=""></div>
           <div class="cap">empreinte ?</div>
@@ -106,59 +133,18 @@
 
         <!-- Légende des punaises -->
         <div class="legend">
-          <b>LÉGENDE DES PUNAISES</b>
-          <span><i style="background:#d62839"></i> Infos</span>
-          <span><i style="background:#f2b705"></i> Qualités</span>
-          <span><i style="background:#2f7de1"></i> Projets</span>
-          <span><i style="background:#2e9e5b"></i> Compétences</span>
-          <span><i style="background:#8e5bd6"></i> Parcours</span>
+          <b>PUNAISES</b>
+          <span><i style="background:#c1272d"></i>Infos</span>
+          <span><i style="background:#f2b705"></i>Qualités</span>
+          <span><i style="background:#2f7de1"></i>Projets</span>
+          <span><i style="background:#2e9e5b"></i>Compétences</span>
+          <span><i style="background:#8e5bd6"></i>Parcours</span>
         </div>
 
-        <!-- BUREAU (sous le tableau) -->
-        <div id="desk">
-          <div class="desk-edge"></div>
-
-          <div class="mug">
-            <svg viewBox="0 0 110 100" width="110" height="100" aria-hidden="true">
-              <ellipse cx="50" cy="90" rx="44" ry="8" fill="rgba(0,0,0,.35)"/>
-              <path d="M78 38 q24 0 24 18 q0 18 -24 18" fill="none" stroke="#f1ece0" stroke-width="9"/>
-              <path d="M18 30 h62 v36 q0 22 -31 22 q-31 0 -31 -22 z" fill="#f6f1e4"/>
-              <ellipse cx="49" cy="30" rx="31" ry="8" fill="#3b2314"/>
-              <ellipse cx="49" cy="30" rx="31" ry="8" fill="none" stroke="#d9d2bf" stroke-width="3"/>
-              <g class="steam" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="3" stroke-linecap="round">
-                <path d="M38 22 q-8 -10 0 -18 q8 -8 0 -16"/>
-                <path d="M56 22 q-8 -10 0 -18 q8 -8 0 -16"/>
-              </g>
-            </svg>
-          </div>
-
-          <div class="notebook"><span class="pen"></span></div>
-
-          <button class="badge-mini hot" id="c-contact" data-action="contact" data-key="contact" type="button" aria-label="Badge de contact" style="--halo:#ffffff">
-            <svg viewBox="0 0 150 120" width="150" height="120" aria-hidden="true">
-              <path d="M10 70 q30 -60 70 -30" fill="none" stroke="#e63946" stroke-width="10" stroke-linecap="round"/>
-              <g transform="rotate(-8 85 65)">
-                <rect x="50" y="22" width="76" height="92" rx="9" fill="#fff4d6" stroke="#1b1b1b" stroke-width="4"/>
-                <rect x="50" y="22" width="76" height="20" rx="9" fill="#ffcc29" stroke="#1b1b1b" stroke-width="4"/>
-                <circle cx="88" cy="65" r="14" fill="#1d2b53" stroke="#1b1b1b" stroke-width="3"/>
-                <rect x="62" y="88" width="52" height="6" rx="3" fill="#1b1b1b"/>
-                <rect x="68" y="99" width="40" height="5" rx="2.5" fill="#e63946"/>
-                <rect x="78" y="14" width="20" height="10" rx="3" fill="#cfd3d8" stroke="#1b1b1b" stroke-width="3"/>
-              </g>
-            </svg>
-            <span class="badge-label">BADGE</span>
-          </button>
-
-          <div class="plant">
-            <svg viewBox="0 0 110 140" width="110" height="140" aria-hidden="true">
-              <path d="M55 90 C40 60 20 50 12 20 C40 30 52 55 55 90" fill="#3f8f4f"/>
-              <path d="M55 90 C60 55 78 35 100 22 C92 55 70 70 55 90" fill="#4fae62"/>
-              <path d="M55 90 C52 60 56 30 62 4 C72 34 66 64 55 90" fill="#2f7a40"/>
-              <path d="M26 92 h58 l-8 40 q-1 6 -8 6 h-26 q-7 0 -8 -6 z" fill="#c4683b"/>
-              <rect x="22" y="86" width="66" height="12" rx="4" fill="#d9794a"/>
-            </svg>
-          </div>
-        </div>
+        <!-- Badge de contact : toujours visible, posé en bas du tableau -->
+        <button class="badge-mini hot" id="c-contact" data-action="contact" data-key="contact" type="button" aria-label="Badge de contact" style="--halo:#ffffff">
+          <img src="assets/badge.webp" alt="" draggable="false">
+        </button>
 
       </div>
     </div>
@@ -167,7 +153,7 @@
   <!-- ============ INFOS : planche (recul de caméra) ============ -->
   <section class="ov dark" id="ov-info" aria-label="Fiche signalétique">
     <button class="x" data-close aria-label="Fermer">×</button>
-    <div class="planche" id="planche"></div>
+    <div id="planche"></div>
   </section>
 
   <!-- ============ QUALITÉS : zoom sur le mur ============ -->
@@ -213,7 +199,7 @@
           <h2>RAPPORT D'EXPERTISE</h2>
           <p>Analyse des indices techniques · Réf. EXP-2026-014</p>
         </div>
-        <div class="rs-stamp">EXPERTISE<br>VALIDÉE</div>
+        <div class="stamp-red rs-stamp">EXPERTISE<br>VALIDÉE</div>
       </div>
       <ul class="ind-list" id="indList"></ul>
     </div>
@@ -225,8 +211,8 @@
     <div id="contactBox"></div>
   </section>
 
-  <!-- ============ FINAL : qui suis-je ============ -->
-  <section class="ov" id="ov-final" aria-label="Qui suis-je">
+  <!-- ============ FINAL : le dossier complet ============ -->
+  <section class="ov" id="ov-final" aria-label="Sujet recherché">
     <button class="x" data-close aria-label="Fermer">×</button>
     <div id="finalBox"></div>
   </section>

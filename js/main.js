@@ -36,10 +36,10 @@
      2. CONSTRUCTION DU DÉCOR À PARTIR DE data.js
      ====================================================== */
   const POSTIT_SLOTS = [
-    { l: 410,  t: 150, r: -6, c: 'y' },
-    { l: 590,  t: 40,  r: 4,  c: 'p' },
-    { l: 1000, t: 50,  r: -3, c: 'b' },
-    { l: 1190, t: 150, r: 6,  c: 'g' }
+    { l: 455,  t: 108, r: -6, c: 'y' },
+    { l: 1020, t: 98,  r: 4,  c: 'p' },
+    { l: 458,  t: 470, r: -3, c: 'b' },
+    { l: 1215, t: 138, r: 6,  c: 'g' }
   ];
   const QUAL = QUALITIES.slice(0, POSTIT_SLOTS.length);
 
@@ -53,24 +53,55 @@
             </div>`;
   }).join('');
 
-  $('#projCount').textContent = `0/${PROJECTS.length}`;
-  $('#meCap').textContent = '??? ???';
-  $('#miniInd').innerHTML = SKILLS.slice(0, 4).map((s, i) => `<li>▸ Indice ${pad(i + 1)}</li>`).join('');
+  /* Réduit automatiquement un mot-clé trop long pour tenir sur son post-it */
+  function fitKeywords() {
+    $$('.postit .kw').forEach(k => {
+      let ks = 1;
+      k.style.transition = 'none';                 // mesure fiable (sans animation de taille)
+      k.style.setProperty('--ks', ks);
+      const max = k.parentElement.clientWidth - 30;
+      while (k.scrollWidth > max && ks > 0.5) { ks -= 0.03; k.style.setProperty('--ks', ks.toFixed(2)); }
+      void k.offsetWidth;
+      k.style.transition = '';
+    });
+  }
+  fitKeywords();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitKeywords);
 
-  /* ---- Planche (infos) ---- */
+  $('#projCount').textContent = `0/${PROJECTS.length}`;
+  $('#miniInd').innerHTML = SKILLS.slice(0, 4).map((s, i) => `<li>▸ Indice ${pad(i + 1)} <i class="redact"></i></li>`).join('');
+
+  /* ---- Planche (infos) : même DA que le dossier final ---- */
+  const CLIP = `<svg class="clip" viewBox="0 0 60 150" width="46" height="116" aria-hidden="true">
+      <path d="M18 128 V32 a16 16 0 0 1 32 0 V108 a10 10 0 0 1 -20 0 V44" fill="none" stroke="#a9aeb5" stroke-width="5" stroke-linecap="round"/>
+      <path d="M16.2 128 V32 a17.8 17.8 0 0 1 35.6 0 V108" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".75"/>
+    </svg>`;
+  const rows = list => list.map(f => `<li><b>${esc(f.date)}</b><span>${esc(f.text)}</span></li>`).join('');
   $('#planche').innerHTML = `
-    <div class="tape ta"></div><div class="tape tb"></div>
-    <h2 class="pl-title">Fiche signalétique</h2>
-    <p class="pl-sub">Dossier n°001 — ${esc(PROFILE.name)}</p>
-    <div class="pl-grid">
-      <div class="pl-left">
-        <figure class="pl-photo"><img src="${esc(PROFILE.photo)}" alt=""><figcaption>${esc(PROFILE.caption)}</figcaption></figure>
-        <div class="pl-postit">${esc(INFO.recherche.short)}</div>
-      </div>
-      <div class="pl-right">
-        <section><h3>Formation</h3><ul>${INFO.formation.map(f => `<li><b>${esc(f.date)}</b>${esc(f.text)}</li>`).join('')}</ul></section>
-        <section><h3>Parcours</h3><ul>${INFO.parcours.map(f => `<li><b>${esc(f.date)}</b>${esc(f.text)}</li>`).join('')}</ul></section>
-        <section><h3>Poste recherché</h3><p>${esc(INFO.recherche.text)}</p></section>
+    <div class="dsheet">
+      <div class="paper-in">
+        ${CLIP}
+        <div class="d-bar">Fiche signalétique</div>
+        <div class="stamp-red d-stamp">CONFIDENTIEL</div>
+        <div class="d-grid">
+          <div class="d-left">
+            <div class="d-sub">Profil du sujet</div>
+            <dl class="d-rows">
+              <div><dt>NOM :</dt><dd><i class="redact" style="width:9ch"></i></dd></div>
+              <div><dt>PRÉNOM :</dt><dd><i class="redact" style="width:6ch"></i></dd></div>
+              <div class="tall"><dt>FORMATION :</dt><dd><ul>${rows(INFO.formation)}</ul></dd></div>
+              <div class="tall"><dt>PARCOURS :</dt><dd><ul>${rows(INFO.parcours)}</ul></dd></div>
+            </dl>
+          </div>
+          <figure class="d-photo">
+            <i class="tape t1"></i>
+            <img src="assets/avatar.svg" alt="Identité masquée">
+            <i class="tape t2"></i>
+            <figcaption>identité masquée</figcaption>
+          </figure>
+        </div>
+        <div class="d-block"><h3>Poste recherché :</h3><p>${esc(INFO.recherche.text)}</p></div>
+        <div class="d-postit">${esc(INFO.recherche.short)}</div>
       </div>
     </div>`;
 
@@ -108,48 +139,23 @@
           <div class="d-block"><h4>Indice retenu</h4><p class="clue">${esc(p.clue)}</p></div>
         </div>
       </div>
-      <div class="stamp-p">${esc(p.stamp)}</div>`;
+      <div class="stamp-red stamp-p">${esc(p.stamp)}</div>`;
     binder.appendChild(pg);
     return pg;
   });
 
-  /* ---- Badge de contact (style illustré, hors DA réaliste) ---- */
+  /* ---- Contact : TON badge (image) + zones cliquables sur l'email et le téléphone ---- */
   $('#contactBox').innerHTML = `
-    <div class="lanyard">
-      <svg class="strap" viewBox="0 0 220 150" width="220" height="150" aria-hidden="true">
-        <path d="M20 0 L62 0 L128 118 L98 130 Z" fill="#e63946"/>
-        <path d="M200 0 L158 0 L92 118 L122 130 Z" fill="#c1121f"/>
-        <rect x="92" y="108" width="36" height="34" rx="7" fill="#cfd3d8" stroke="#1b1b1b" stroke-width="4"/>
-        <circle cx="110" cy="136" r="7" fill="#1b1b1b"/>
-      </svg>
-      <div class="badge">
-        <div class="b-head"><span>★</span> BRIGADE CRÉATIVE <span>★</span></div>
-        <div class="b-id">
-          <div class="b-photo"><img src="${esc(PROFILE.photo)}" alt=""></div>
-          <div class="b-name"><small>INSPECTEUR·TRICE</small><h2>${esc(PROFILE.first)}<br>${esc(PROFILE.last)}</h2></div>
-        </div>
-        <div class="b-plaque"><b>${esc(PROFILE.role)}</b><span>${esc(PROFILE.seeking)}</span></div>
-        <div class="b-sub">Contacts autorisés</div>
-        <ul class="b-list">
-          <li><span class="hab">HABILITATION 01 · MAIL</span><a href="mailto:${esc(CONTACT.email)}">${esc(CONTACT.email)}</a></li>
-          <li><span class="hab">HABILITATION 02 · LINKEDIN</span><a href="${esc(CONTACT.linkedinUrl)}" target="_blank" rel="noopener">${esc(CONTACT.linkedin)}</a></li>
-          <li><span class="hab">HABILITATION 03 · TÉLÉPHONE</span><a href="tel:${esc(CONTACT.phone.replace(/\s/g, ''))}">${esc(CONTACT.phone)}</a></li>
-        </ul>
-        <div class="b-bar" aria-hidden="true"></div>
-      </div>
+    <div class="badge-wrap">
+      <img src="assets/badge.webp" alt="Badge : ${esc(PROFILE.name)}" draggable="false">
+      <a class="hs hs-mail" href="mailto:${esc(CONTACT.email)}" title="Écrire à ${esc(CONTACT.email)}" aria-label="Envoyer un email"></a>
+      <a class="hs hs-tel" href="tel:${esc(CONTACT.phone.replace(/\s/g, ''))}" title="Appeler ${esc(CONTACT.phone)}" aria-label="Appeler"></a>
     </div>`;
 
-  /* ---- Écran final : qui suis-je ---- */
+  /* ---- Écran final : TON dossier complet (image) ---- */
   $('#finalBox').innerHTML = `
-    <div class="final">
-      <figure class="f-photo"><img src="${esc(PROFILE.photo)}" alt=""><figcaption>${esc(PROFILE.name)}</figcaption></figure>
-      <div class="f-text">
-        <div class="f-stamp">${esc(FINAL.headline)}</div>
-        <h2>${esc(PROFILE.name)}</h2>
-        <p class="f-role">${esc(PROFILE.role)}</p>
-        ${FINAL.bio.map(p => `<p>${esc(p)}</p>`).join('')}
-        <dl>${FINAL.facts.map(f => `<div><dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join('')}</dl>
-      </div>
+    <div class="final-wrap">
+      <img src="assets/dossier.webp" alt="Dossier : sujet recherché — ${esc(PROFILE.name)}" draggable="false">
     </div>`;
 
   /* ======================================================
@@ -170,7 +176,7 @@
       const p1 = pinPos(ea), p2 = pinPos(eb);
       const sag = Math.min(70, Math.hypot(p2.x - p1.x, p2.y - p1.y) * 0.13);
       const d = `M${p1.x},${p1.y} Q${(p1.x + p2.x) / 2},${(p1.y + p2.y) / 2 + sag} ${p2.x},${p2.y}`;
-      ['sh', 's'].forEach(cls => {
+      ['sh', 's', 'hl'].forEach(cls => {
         const p = document.createElementNS(NS, 'path');
         p.setAttribute('d', d);
         p.setAttribute('class', cls);
@@ -230,11 +236,9 @@
 
   function unlock() {
     unlocked = true;
-    const me = $('#c-me');
-    me.classList.add('unlocked');
-    $('#meCap').textContent = PROFILE.name;
+    $('#c-me').classList.add('unlocked');
     SFX.unlock();
-    toast('Dossier complété ! Clique sur la photo du milieu.', 5000);
+    toast('Dossier complété ! Clique sur le dossier du milieu.', 5000);
   }
 
   /* ======================================================
@@ -390,7 +394,7 @@
     active = () => hideOv(ovContact);
   }
 
-  /* ---- DOSSIER CENTRAL : qui suis-je ---- */
+  /* ---- DOSSIER CENTRAL : le dossier complet ---- */
   const ovFinal = $('#ov-final');
   function openMe() {
     const me = $('#c-me');
