@@ -53,7 +53,7 @@
         <!-- Dossier central (verrouillé jusqu'à 100 %) -->
         <div class="card me" id="c-me" data-action="me" data-r="-1.5" style="left:650px;top:212px;--r:-1.5deg;--pin:#e8b923;--halo:#ffd166">
           <div class="pin"></div>
-          <img class="sheet-img" src="assets/dossier.webp" alt="Dossier du sujet recherché" draggable="false">
+          <img class="sheet-img" src="assets/sujet.webp" alt="Dossier du sujet recherché" draggable="false">
           <div class="lock">
             <svg viewBox="0 0 64 80" width="58" height="72" aria-hidden="true">
               <path d="M16 36 V24 a16 16 0 0 1 32 0 V36" fill="none" stroke="#e9e4d6" stroke-width="7" stroke-linecap="round"/>
@@ -65,41 +65,20 @@
           <div class="wanted-tag">AVIS DE RECHERCHE</div>
         </div>
 
-        <!-- Fiche signalétique (pin rouge = infos) -->
-        <div class="card info hot" id="c-info" data-action="info" data-key="info" data-r="-3" style="left:130px;top:98px;--r:-3deg;--halo:#ff5d5d;--pin:#c1272d">
+        <!-- Fiche signalétique (pin rouge = infos) : TON visuel -->
+        <div class="card info hot" id="c-info" data-action="info" data-key="info" data-r="-3" style="left:95px;top:92px;--r:-3deg;--halo:#ff5d5d;--pin:#c1272d">
           <div class="pin"></div>
-          <svg class="clip" viewBox="0 0 60 150" width="30" height="76" aria-hidden="true">
-            <path d="M18 128 V32 a16 16 0 0 1 32 0 V108 a10 10 0 0 1 -20 0 V44" fill="none" stroke="#a9aeb5" stroke-width="5" stroke-linecap="round"/>
-            <path d="M16.2 128 V32 a17.8 17.8 0 0 1 35.6 0 V108" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".75"/>
-          </svg>
-          <div class="in">
-            <div class="m-bar">FICHE SIGNALÉTIQUE</div>
-            <div class="m-body">
-              <div class="m-photo"><img src="assets/avatar.svg" alt=""><i class="tape t1"></i></div>
-              <div class="m-rows">
-                <p><b>NOM :</b> <i class="redact" style="width:56px"></i></p>
-                <p><b>FORMATION :</b> <i class="redact" style="width:34px"></i></p>
-                <p><b>PARCOURS :</b> <i class="redact" style="width:30px"></i></p>
-                <p><b>POSTE :</b> <i class="redact" style="width:44px"></i></p>
-              </div>
-            </div>
-            <p class="m-note">à consulter</p>
-          </div>
+          <img src="assets/signaletique.webp" alt="Fiche signalétique" draggable="false">
         </div>
 
         <!-- Post-its de qualités (pin jaune) : générés par main.js -->
         <div id="postits"></div>
 
-        <!-- Dossier projets (pin bleu) -->
-        <div class="card folder-card hot" id="c-proj" data-action="projects" data-r="3" style="left:1170px;top:332px;--r:3deg;--halo:#5aa9ff;--pin:#2f7de1">
+        <!-- Dossier projets (pin bleu) : TON visuel -->
+        <div class="card folder-card hot" id="c-proj" data-action="projects" data-r="3" style="left:1180px;top:340px;--r:3deg;--halo:#5aa9ff;--pin:#2f7de1">
           <div class="pin"></div>
-          <div class="f-tab f1"></div><div class="f-tab f2"></div><div class="f-tab f3"></div>
-          <div class="f-body">
-            <h3>PROJETS</h3>
-            <p>Les affaires classées</p>
-            <span class="count" id="projCount">0/0</span>
-            <div class="stamp-red f-stamp">CONFIDENTIEL</div>
-          </div>
+          <img src="assets/projets-dossier.webp" alt="Dossier des projets" draggable="false">
+          <span class="count" id="projCount">0/0</span>
         </div>
 
         <!-- Timeline façon viseur de caméra (pin violet) -->
@@ -111,24 +90,29 @@
         </div>
 
         <!-- Rapport d'expertise (pin vert) -->
-        <div class="card report hot" id="c-skills" data-action="skills" data-key="skills" data-r="3" style="left:985px;top:585px;--r:3deg;--halo:#4fe08a;--pin:#2e9e5b">
+        <div class="card report hot" id="c-skills" data-action="skills" data-key="skills" data-r="3" style="left:975px;top:590px;--r:3deg;--halo:#4fe08a;--pin:#2e9e5b">
           <div class="pin"></div>
-          <div class="r-bar">RAPPORT D'EXPERTISE</div>
-          <p class="ref">Réf. EXP-2026-014</p>
-          <ul id="miniInd"></ul>
-          <div class="stamp-red r-stamp">ANALYSÉ</div>
+          <div class="in">
+            <svg class="clip" viewBox="0 0 60 150" width="26" height="64" aria-hidden="true">
+              <path d="M18 128 V32 a16 16 0 0 1 32 0 V108 a10 10 0 0 1 -20 0 V44" fill="none" stroke="#a9aeb5" stroke-width="5" stroke-linecap="round"/>
+              <path d="M16.2 128 V32 a17.8 17.8 0 0 1 35.6 0 V108" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".75"/>
+            </svg>
+            <div class="r-bar">RAPPORT D'EXPERTISE</div>
+            <p class="r-row"><b>COMPÉTENCES :</b> <i class="redact" style="width:46px"></i></p>
+            <p class="r-row"><b>OUTILS :</b> <i class="redact" style="width:70px"></i></p>
+            <p class="r-row"><b>NIVEAU :</b> <i class="redact" style="width:52px"></i></p>
+            <div class="stamp-red r-stamp">ANALYSÉ</div>
+          </div>
         </div>
 
-        <!-- Photos polaroïd décoratives -->
-        <div class="card polaroid deco" style="left:150px;top:430px;--r:-4deg;--pin:#8d8d8d">
+        <!-- Polaroïds : TES visuels -->
+        <div class="card polaroid" style="left:140px;top:405px;--r:-4deg;--pin:#8d8d8d">
           <div class="pin"></div>
-          <div class="ph"><img src="assets/deco-1.svg" alt=""></div>
-          <div class="cap">la scène</div>
+          <img src="assets/scene.webp" alt="La scène" draggable="false">
         </div>
-        <div class="card polaroid deco" style="left:1290px;top:575px;--r:5deg;--pin:#8d8d8d">
+        <div class="card polaroid" style="left:1300px;top:585px;--r:5deg;--pin:#8d8d8d">
           <div class="pin"></div>
-          <div class="ph"><img src="assets/deco-2.svg" alt=""></div>
-          <div class="cap">empreinte ?</div>
+          <img src="assets/empreinte.webp" alt="Empreinte ?" draggable="false">
         </div>
 
         <!-- Légende des punaises -->
@@ -150,10 +134,10 @@
     </div>
   </main>
 
-  <!-- ============ INFOS : planche (recul de caméra) ============ -->
+  <!-- ============ INFOS : feuille tirée (recul de caméra) ============ -->
   <section class="ov dark" id="ov-info" aria-label="Fiche signalétique">
     <button class="x" data-close aria-label="Fermer">×</button>
-    <div id="planche"></div>
+    <div id="planche"><img src="assets/signaletique.webp" alt="Fiche signalétique : identité masquée, BUT MMI 3e année, stage du 2 mars au 18 juin" draggable="false"></div>
   </section>
 
   <!-- ============ QUALITÉS : zoom sur le mur ============ -->
@@ -161,13 +145,13 @@
     <button class="x" data-close aria-label="Fermer">×</button>
   </section>
 
-  <!-- ============ PROJETS : classeur ============ -->
+  <!-- ============ PROJETS : dossier + onglets ============ -->
   <section class="ov dark" id="ov-projects" aria-label="Dossier des projets">
     <button class="x" data-close aria-label="Fermer">×</button>
-    <div class="binder" id="binder">
-      <div class="binder-back"></div>
-      <div class="cover"><span>PROJETS</span></div>
+    <div class="folder-view" id="folderView">
+      <img class="f-cover" src="assets/projets-dossier.webp" alt="Dossier Projets — les affaires classées" draggable="false">
     </div>
+    <p class="proj-hint" id="projHint">Clique sur un onglet pour ouvrir une affaire</p>
   </section>
 
   <!-- ============ TIMELINE : viseur de caméra ============ -->
@@ -192,17 +176,7 @@
   <!-- ============ COMPÉTENCES : rapport d'expertise ============ -->
   <section class="ov dark" id="ov-skills" aria-label="Rapport d'expertise">
     <button class="x" data-close aria-label="Fermer">×</button>
-    <div class="report-sheet">
-      <div class="scanline"></div>
-      <div class="rs-head">
-        <div>
-          <h2>RAPPORT D'EXPERTISE</h2>
-          <p>Analyse des indices techniques · Réf. EXP-2026-014</p>
-        </div>
-        <div class="stamp-red rs-stamp">EXPERTISE<br>VALIDÉE</div>
-      </div>
-      <ul class="ind-list" id="indList"></ul>
-    </div>
+    <div id="rapport"></div>
   </section>
 
   <!-- ============ CONTACT : badge ============ -->

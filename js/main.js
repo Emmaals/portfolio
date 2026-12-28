@@ -36,112 +36,74 @@
      2. CONSTRUCTION DU DÉCOR À PARTIR DE data.js
      ====================================================== */
   const POSTIT_SLOTS = [
-    { l: 455,  t: 108, r: -6, c: 'y' },
-    { l: 1020, t: 98,  r: 4,  c: 'p' },
-    { l: 458,  t: 470, r: -3, c: 'b' },
-    { l: 1215, t: 138, r: 6,  c: 'g' }
+    { l: 455,  t: 108, r: -6 },
+    { l: 1020, t: 98,  r: 4 },
+    { l: 458,  t: 470, r: -3 },
+    { l: 1215, t: 138, r: 6 }
   ];
   const QUAL = QUALITIES.slice(0, POSTIT_SLOTS.length);
 
+  /* Post-its = tes images ; le texte apparaît dans la zone vide au zoom */
   $('#postits').innerHTML = QUAL.map((q, i) => {
     const s = POSTIT_SLOTS[i];
-    return `<div class="card postit ${s.c} hot" id="c-q${i}" data-action="quality" data-i="${i}" data-key="q${i}" data-r="${s.r}"
+    return `<div class="card postit hot" id="c-q${i}" data-action="quality" data-i="${i}" data-key="q${i}" data-r="${s.r}"
               style="left:${s.l}px;top:${s.t}px;--r:${s.r}deg;--halo:#ffb703;--pin:#f2b705">
               <div class="pin"></div>
-              <div class="kw">${esc(q.kw)}</div>
+              <img src="${esc(q.img)}" alt="${esc(q.kw)}" draggable="false">
               <div class="dt">${esc(q.text)}</div>
             </div>`;
   }).join('');
 
-  /* Réduit automatiquement un mot-clé trop long pour tenir sur son post-it */
-  function fitKeywords() {
-    $$('.postit .kw').forEach(k => {
-      let ks = 1;
-      k.style.transition = 'none';                 // mesure fiable (sans animation de taille)
-      k.style.setProperty('--ks', ks);
-      const max = k.parentElement.clientWidth - 30;
-      while (k.scrollWidth > max && ks > 0.5) { ks -= 0.03; k.style.setProperty('--ks', ks.toFixed(2)); }
-      void k.offsetWidth;
-      k.style.transition = '';
-    });
-  }
-  fitKeywords();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitKeywords);
-
   $('#projCount').textContent = `0/${PROJECTS.length}`;
-  $('#miniInd').innerHTML = SKILLS.slice(0, 4).map((s, i) => `<li>▸ Indice ${pad(i + 1)} <i class="redact"></i></li>`).join('');
 
-  /* ---- Planche (infos) : même DA que le dossier final ---- */
-  const CLIP = `<svg class="clip" viewBox="0 0 60 150" width="46" height="116" aria-hidden="true">
+  /* ---- Rapport d'expertise : feuille propre (carton + papier + trombone + titres noirs) ---- */
+  const CLIP = `<svg class="clip" viewBox="0 0 60 150" width="44" height="110" aria-hidden="true">
       <path d="M18 128 V32 a16 16 0 0 1 32 0 V108 a10 10 0 0 1 -20 0 V44" fill="none" stroke="#a9aeb5" stroke-width="5" stroke-linecap="round"/>
       <path d="M16.2 128 V32 a17.8 17.8 0 0 1 35.6 0 V108" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".75"/>
     </svg>`;
-  const rows = list => list.map(f => `<li><b>${esc(f.date)}</b><span>${esc(f.text)}</span></li>`).join('');
-  $('#planche').innerHTML = `
-    <div class="dsheet">
+  const pips = n => Array.from({ length: 5 }, (_, k) => `<i class="${k < n ? 'on' : ''}"></i>`).join('');
+  $('#rapport').innerHTML = `
+    <div class="dsheet rapport">
       <div class="paper-in">
         ${CLIP}
-        <div class="d-bar">Fiche signalétique</div>
-        <div class="stamp-red d-stamp">CONFIDENTIEL</div>
-        <div class="d-grid">
-          <div class="d-left">
-            <div class="d-sub">Profil du sujet</div>
-            <dl class="d-rows">
-              <div><dt>NOM :</dt><dd><i class="redact" style="width:9ch"></i></dd></div>
-              <div><dt>PRÉNOM :</dt><dd><i class="redact" style="width:6ch"></i></dd></div>
-              <div class="tall"><dt>FORMATION :</dt><dd><ul>${rows(INFO.formation)}</ul></dd></div>
-              <div class="tall"><dt>PARCOURS :</dt><dd><ul>${rows(INFO.parcours)}</ul></dd></div>
-            </dl>
-          </div>
-          <figure class="d-photo">
-            <i class="tape t1"></i>
-            <img src="assets/avatar.svg" alt="Identité masquée">
-            <i class="tape t2"></i>
-            <figcaption>identité masquée</figcaption>
-          </figure>
-        </div>
-        <div class="d-block"><h3>Poste recherché :</h3><p>${esc(INFO.recherche.text)}</p></div>
-        <div class="d-postit">${esc(INFO.recherche.short)}</div>
+        <div class="d-bar">Rapport d'expertise</div>
+        <div class="stamp-red rp-stamp">EXPERTISE<br>VALIDÉE</div>
+        <p class="rp-ref">RÉF. EXP-2026-014 · ANALYSE DES INDICES TECHNIQUES</p>
+
+        <div class="d-sub">Compétences clés</div>
+        <ul class="rp-key">
+          ${SKILLS.key.map((k, i) => `<li style="--i:${i}"><b>INDICE ${pad(i + 1)} :</b> <span>${esc(k)}</span></li>`).join('')}
+        </ul>
+
+        <div class="d-sub">Outils maîtrisés</div>
+        <ul class="rp-tools">
+          ${SKILLS.tools.map((t, i) => `
+            <li style="--i:${i + SKILLS.key.length}">
+              <div class="rp-name"><b>${esc(t.name)}</b><small>${esc(t.note)}</small></div>
+              <div class="rp-pips" aria-label="Niveau ${t.level} sur 5">${pips(t.level)}</div>
+            </li>`).join('')}
+        </ul>
+        <p class="rp-foot">Conclusion : profil polyvalent, à recruter.</p>
       </div>
     </div>`;
 
-  /* ---- Rapport d'expertise ---- */
-  $('#indList').innerHTML = SKILLS.map((s, i) => `
-    <li class="ind" style="--i:${i};--v:${s.level}%">
-      <span class="n">INDICE ${pad(i + 1)}</span>
-      <div class="ind-main"><strong>${esc(s.name)}</strong><small>${esc(s.note)}</small>
-        <div class="bar"><i></i></div></div>
-      <span class="lv">${s.level}%</span>
-    </li>`).join('');
-
-  /* ---- Classeur de projets ---- */
-  const binder = $('#binder');
+  /* ---- Dossier projets : l'image du dossier + 4 onglets cliquables + les pages ---- */
+  const folderView = $('#folderView');
   const pages = PROJECTS.map((p, i) => {
-    const pg = document.createElement('article');
-    pg.className = 'page';
-    pg.style.setProperty('--c', p.color);
-    pg.style.setProperty('--i', i);
-    pg.style.setProperty('--pr', (i === 0 ? 0 : (((i * 37) % 9) - 4) * 0.3) + 'deg');
-    pg.style.zIndex = PROJECTS.length - i;
-    pg.innerHTML = `
-      <button class="tab" type="button" aria-label="${esc(p.tab)}"><span>${esc(p.tab)}</span></button>
-      <div class="bigname">${esc(p.name)}</div>
-      <div class="open-hint">Clique sur l'onglet pour consulter l'affaire</div>
-      <div class="case-no">AFFAIRE N°${esc(p.n)}</div>
-      <div class="detail">
-        <div class="d-left">
-          <figure class="photo"><img src="${esc(p.scene)}" alt=""><figcaption>${esc(p.sceneCaption)}</figcaption></figure>
-        </div>
-        <div class="d-right">
-          <h2>${esc(p.name)}</h2>
-          <div class="d-block"><h4>Arme du crime</h4><div class="weapons">${p.weapons.map(w => `<span>${esc(w)}</span>`).join('')}</div></div>
-          <div class="d-block"><h4>Résumé de l'affaire</h4><p>${esc(p.summary)}</p></div>
-          <div class="d-block"><h4>Indice retenu</h4><p class="clue">${esc(p.clue)}</p></div>
-        </div>
-      </div>
-      <div class="stamp-red stamp-p">${esc(p.stamp)}</div>`;
-    binder.appendChild(pg);
-    return pg;
+    const img = document.createElement('img');
+    img.className = 'f-page';
+    img.src = p.img; img.alt = p.alt; img.draggable = false;
+    folderView.appendChild(img);
+    return img;
+  });
+  const tabs = PROJECTS.map((p, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'f-tab-hs';
+    b.style.cssText = `left:${p.tab.l}%;width:${p.tab.w}%`;
+    b.setAttribute('aria-label', `Ouvrir l'affaire ${p.n} : ${p.name}`);
+    b.title = `Affaire ${p.n} — ${p.name}`;
+    folderView.appendChild(b);
+    return b;
   });
 
   /* ---- Contact : TON badge (image) + zones cliquables sur l'email et le téléphone ---- */
@@ -155,7 +117,7 @@
   /* ---- Écran final : TON dossier complet (image) ---- */
   $('#finalBox').innerHTML = `
     <div class="final-wrap">
-      <img src="assets/dossier.webp" alt="Dossier : sujet recherché — ${esc(PROFILE.name)}" draggable="false">
+      <img src="assets/sujet.webp" alt="Dossier : sujet recherché — ${esc(PROFILE.name)}" draggable="false">
     </div>`;
 
   /* ======================================================
@@ -290,43 +252,36 @@
     closeActive();
   });
 
-  /* ---- PROJETS : classeur d'archives, onglets, page « qu'on tire » ---- */
+  /* ---- PROJETS : le dossier s'ouvre, chaque onglet « tire » sa page ---- */
   const ovProjects = $('#ov-projects');
-  let zTop = 50, frontIdx = 0;
-  pages[0].classList.add('front');
+  let zTop = 10, frontIdx = -1;
+  const seen = new Set();
 
   function updateCount() {
-    const n = pages.filter(p => p.classList.contains('revealed')).length;
-    $('#projCount').textContent = `${n}/${PROJECTS.length}`;
+    $('#projCount').textContent = `${seen.size}/${PROJECTS.length}`;
   }
-  function bringFront(i) {
+  function showProject(i) {
+    if (i === frontIdx) return;
     const pg = pages[i];
     pg.style.zIndex = ++zTop;
     pages.forEach((p, k) => p.classList.toggle('front', k === i));
-    frontIdx = i;
+    tabs.forEach((t, k) => t.classList.toggle('on', k === i));
     pg.classList.remove('pull'); void pg.offsetWidth; pg.classList.add('pull');
-    if (!pg.classList.contains('revealed')) {
-      pg.classList.add('revealed');
+    frontIdx = i;
+    $('#projHint').classList.add('off');
+    if (!seen.has(i)) {                       // ouvrir le dossier ne compte pas : seul l'onglet consulté compte
+      seen.add(i);
+      tabs[i].classList.add('done');
       visit('p' + i);
       updateCount();
     }
     SFX.paper();
   }
-  pages.forEach((pg, i) => {
-    $('.tab', pg).addEventListener('click', e => {
-      e.stopPropagation();
-      if (i === frontIdx && pg.classList.contains('revealed')) return;
-      bringFront(i);
-    });
-    pg.addEventListener('click', () => {
-      if (pg.classList.contains('front') && !pg.classList.contains('revealed')) bringFront(i);
-    });
-  });
+  tabs.forEach((t, i) => t.addEventListener('click', e => { e.stopPropagation(); showProject(i); }));
   function openProjects() {
     SFX.paper();
+    folderView.classList.remove('enter'); void folderView.offsetWidth; folderView.classList.add('enter');
     showOv(ovProjects);
-    const cover = $('.cover', ovProjects);
-    cover.style.animation = 'none'; void cover.offsetWidth; cover.style.animation = '';
     active = () => hideOv(ovProjects);
   }
 
@@ -435,7 +390,7 @@
     if (t && t !== lastHot) { lastHot = t; if (!active) SFX.hover(); }
     else if (!t) lastHot = null;
   });
-  binder.addEventListener('mouseover', e => { if (e.target.closest('.tab')) SFX.hover(); });
+  folderView.addEventListener('mouseover', e => { if (e.target.closest('.f-tab-hs')) SFX.hover(); });
 
   document.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeActive(); });
   [ovInfo, ovProjects, ovTime, ovSkills, ovContact, ovFinal].forEach(ov =>
