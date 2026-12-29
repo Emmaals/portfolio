@@ -89,20 +89,10 @@
           <p>CHRONOLOGIE</p>
         </div>
 
-        <!-- Rapport d'expertise (pin vert) -->
-        <div class="card report hot" id="c-skills" data-action="skills" data-key="skills" data-r="3" style="left:975px;top:590px;--r:3deg;--halo:#4fe08a;--pin:#2e9e5b">
+        <!-- Rapport d'expertise (pin vert) : TON visuel -->
+        <div class="card report hot" id="c-skills" data-action="skills" data-key="skills" data-r="3" style="left:975px;top:600px;--r:3deg;--halo:#4fe08a;--pin:#2e9e5b">
           <div class="pin"></div>
-          <div class="in">
-            <svg class="clip" viewBox="0 0 60 150" width="26" height="64" aria-hidden="true">
-              <path d="M18 128 V32 a16 16 0 0 1 32 0 V108 a10 10 0 0 1 -20 0 V44" fill="none" stroke="#a9aeb5" stroke-width="5" stroke-linecap="round"/>
-              <path d="M16.2 128 V32 a17.8 17.8 0 0 1 35.6 0 V108" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".75"/>
-            </svg>
-            <div class="r-bar">RAPPORT D'EXPERTISE</div>
-            <p class="r-row"><b>COMPÉTENCES :</b> <i class="redact" style="width:46px"></i></p>
-            <p class="r-row"><b>OUTILS :</b> <i class="redact" style="width:70px"></i></p>
-            <p class="r-row"><b>NIVEAU :</b> <i class="redact" style="width:52px"></i></p>
-            <div class="stamp-red r-stamp">ANALYSÉ</div>
-          </div>
+          <img src="assets/rapport.webp" alt="Rapport d'expertise" draggable="false">
         </div>
 
         <!-- Polaroïds : TES visuels -->
@@ -138,6 +128,48 @@
   <section class="ov dark" id="ov-info" aria-label="Fiche signalétique">
     <button class="x" data-close aria-label="Fermer">×</button>
     <div id="planche"><img src="assets/signaletique.webp" alt="Fiche signalétique : identité masquée, BUT MMI 3e année, stage du 2 mars au 18 juin" draggable="false"></div>
+  </section>
+
+  <!-- ============ QUALITÉS : zoom sur le mur ============ -->
+  <section class="ov" id="ov-quality" aria-label="Qualité">
+    <button class="x" data-close aria-label="Fermer">×</button>
+  </section>
+
+  <!-- ============ PROJETS : dossier + onglets ============ -->
+  <section class="ov dark" id="ov-projects" aria-label="Dossier des projets">
+    <button class="x" data-close aria-label="Fermer">×</button>
+    <div class="folder-view" id="folderView">
+      <img class="f-cover" src="assets/projets-dossier.webp" alt="Dossier Projets — les affaires classées" draggable="false">
+    </div>
+    <p class="proj-hint" id="projHint">Clique sur un onglet pour ouvrir une affaire</p>
+  </section>
+
+  <!-- ============ TIMELINE : viseur de caméra ============ -->
+  <section class="ov" id="ov-time" aria-label="Chronologie">
+    <button class="x" data-close aria-label="Fermer">×</button>
+    <div class="vf">
+      <i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i>
+      <div class="vf-top">
+        <span class="vf-rec">● REC</span>
+        <span id="tc">00:00:00:00</span>
+        <span class="vf-batt">▮▮▮▯</span>
+      </div>
+    </div>
+    <div class="vf-card" id="vfCard"></div>
+    <div class="ruler-wrap">
+      <div class="playhead"></div>
+      <div class="ruler" id="ruler"><div class="track" id="track"></div></div>
+      <p class="ruler-hint">← fais défiler la règle →</p>
+    </div>
+  </section>
+
+  <!-- ============ COMPÉTENCES : rapport d'expertise ============ -->
+  <section class="ov dark" id="ov-skills" aria-label="Rapport d'expertise">
+    <button class="x" data-close aria-label="Fermer">×</button>
+    <div id="rapport">
+      <img src="assets/rapport.webp" alt="Rapport d'expertise : Photoshop, Illustrator, Premiere Pro, After Effects" draggable="false">
+      <div class="stamp-red rp-stamp">EXPERTISE VALIDÉE</div>
+    </div>
   </section>
 
   <!-- ============ QUALITÉS : zoom sur le mur ============ -->

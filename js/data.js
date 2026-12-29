@@ -30,26 +30,13 @@ const PROJECTS = [
   { n: "04", name: "Ferme des Loups",  img: "assets/projet-4.webp", tab: { l: 41.9, w: 17.8 }, alt: "Affaire n°04 — Ferme des Loups (Photoshop, Illustrator)" }
 ];
 
-/* ---- Timeline (viseur de caméra) — à compléter ---- */
+/* ---- Chronologie (viseur de caméra) : de la plus ancienne à la plus récente ---- */
 const TIMELINE = [
-  { date: "2023", title: "Début du BUT MMI", text: "Entrée en formation Métiers du Multimédia et de l'Internet." },
-  { date: "2024", title: "À compléter", text: "Un projet, un stage ou un moment clé de ta deuxième année." },
-  { date: "2025", title: "À compléter", text: "Une expérience ou un projet marquant de ta troisième année." },
-  { date: "2026", title: "Stage", text: "Disponible du 2 mars au 18 juin pour un stage en graphisme et montage vidéo." }
+  { date: "2021 – 2024",       title: "Baccalauréat Général",              text: "Jean Guéhénno, Fougères, France." },
+  { date: "2024 – Présent",    title: "BUT MMI",                           text: "Métiers du Multimédia et de l'Internet — IUT Saint-Lô, France." },
+  { date: "Août – Déc. 2025",  title: "Semestre à l'étranger",             text: "Cégep de Matane, Matane, Canada." },
+  { date: "Avril – Juin 2026", title: "Stage",                             text: "La n°3 agency, Blainville-sur-Mer, France." }
 ];
-
-/* ---- Rapport d'expertise ----
-   key   = compétences clés (texte)
-   tools = outils maîtrisés : level sur 5 (À AJUSTER : niveaux d'exemple) */
-const SKILLS = {
-  key: ["Graphisme", "Montage vidéo"],
-  tools: [
-    { name: "Adobe Photoshop",     note: "Retouche, photomontage, composition", level: 5 },
-    { name: "Adobe Illustrator",   note: "Vectoriel, logos, identité visuelle",  level: 4 },
-    { name: "Adobe Premiere Pro",  note: "Montage, étalonnage, finalisation",    level: 4 },
-    { name: "Adobe After Effects", note: "Animation, motion design",             level: 3 }
-  ]
-};
 
 /* ---- Contact (le badge est une image : on place des zones cliquables dessus) ---- */
 const CONTACT = {

@@ -56,37 +56,6 @@
 
   $('#projCount').textContent = `0/${PROJECTS.length}`;
 
-  /* ---- Rapport d'expertise : feuille propre (carton + papier + trombone + titres noirs) ---- */
-  const CLIP = `<svg class="clip" viewBox="0 0 60 150" width="44" height="110" aria-hidden="true">
-      <path d="M18 128 V32 a16 16 0 0 1 32 0 V108 a10 10 0 0 1 -20 0 V44" fill="none" stroke="#a9aeb5" stroke-width="5" stroke-linecap="round"/>
-      <path d="M16.2 128 V32 a17.8 17.8 0 0 1 35.6 0 V108" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".75"/>
-    </svg>`;
-  const pips = n => Array.from({ length: 5 }, (_, k) => `<i class="${k < n ? 'on' : ''}"></i>`).join('');
-  $('#rapport').innerHTML = `
-    <div class="dsheet rapport">
-      <div class="paper-in">
-        ${CLIP}
-        <div class="d-bar">Rapport d'expertise</div>
-        <div class="stamp-red rp-stamp">EXPERTISE<br>VALIDÉE</div>
-        <p class="rp-ref">RÉF. EXP-2026-014 · ANALYSE DES INDICES TECHNIQUES</p>
-
-        <div class="d-sub">Compétences clés</div>
-        <ul class="rp-key">
-          ${SKILLS.key.map((k, i) => `<li style="--i:${i}"><b>INDICE ${pad(i + 1)} :</b> <span>${esc(k)}</span></li>`).join('')}
-        </ul>
-
-        <div class="d-sub">Outils maîtrisés</div>
-        <ul class="rp-tools">
-          ${SKILLS.tools.map((t, i) => `
-            <li style="--i:${i + SKILLS.key.length}">
-              <div class="rp-name"><b>${esc(t.name)}</b><small>${esc(t.note)}</small></div>
-              <div class="rp-pips" aria-label="Niveau ${t.level} sur 5">${pips(t.level)}</div>
-            </li>`).join('')}
-        </ul>
-        <p class="rp-foot">Conclusion : profil polyvalent, à recruter.</p>
-      </div>
-    </div>`;
-
   /* ---- Dossier projets : l'image du dossier + 4 onglets cliquables + les pages ---- */
   const folderView = $('#folderView');
   const pages = PROJECTS.map((p, i) => {
@@ -334,7 +303,8 @@
   function openSkills() {
     visit('skills');
     SFX.paper();
-    ovSkills.classList.remove('scan'); void ovSkills.offsetWidth; ovSkills.classList.add('scan');
+    const st = $('.rp-stamp', ovSkills); st.style.animation = 'none'; void st.offsetWidth; st.style.animation = '';
+    setTimeout(() => { if (ovSkills.classList.contains('open')) SFX.stamp(); }, 2300);
     showOv(ovSkills);
     active = () => hideOv(ovSkills);
   }
